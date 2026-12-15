@@ -1,0 +1,21 @@
+plugins { id 'com.android.application' }
+android {
+ namespace 'com.littlebits.messenger'
+ compileSdk 35
+ defaultConfig {
+  applicationId 'com.littlebits.messenger'
+  minSdk 26
+  targetSdk 35
+  versionCode 155
+  versionName '1.5.5-rebuild'
+  testInstrumentationRunner 'androidx.test.runner.AndroidJUnitRunner'
+ }
+ compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
+}
+dependencies {
+ implementation 'org.signal:libsignal-client:0.86.5'
+ implementation 'org.signal:libsignal-android:0.86.5'
+ testImplementation 'junit:junit:4.13.2'
+ androidTestImplementation 'androidx.test.ext:junit:1.2.1'
+ androidTestImplementation 'androidx.test:runner:1.6.2'
+}
