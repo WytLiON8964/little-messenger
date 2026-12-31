@@ -31,7 +31,7 @@ jobs:
           set -o pipefail
           mkdir -p ci-logs
           for attempt in 1 2 3 4; do
-            if gradle --no-daemon --max-workers=2 :app:assembleDebug :app:assembleDebugAndroidTest :app:testDebugUnitTest :app:lintDebug 2>&1 | tee "ci-logs/gradle-$attempt.log"; then
+            if gradle --no-daemon --stacktrace --max-workers=2 :app:assembleDebug :app:assembleDebugAndroidTest :app:testDebugUnitTest :app:lintDebug 2>&1 | tee "ci-logs/gradle-$attempt.log"; then
               exit 0
             fi
             if ! grep -Eqi '429|Too Many Requests' "ci-logs/gradle-$attempt.log" || [ "$attempt" -eq 4 ]; then
